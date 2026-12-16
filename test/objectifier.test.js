@@ -222,6 +222,29 @@ test('merges nested rules in merged rules', () => {
   })
 })
 
+test('prioritizes important declarations in nested rules', () => {
+  let root = parse('.card { & a { color: red !important } & a { color: blue } }')
+  deepEqual(postcssJS.objectify(root, { stringifyImportant: true }), {
+    '.card': { '& a': { color: 'red !important' } }
+  })
+  deepEqual(postcssJS.objectify(root), {
+    '.card': { '& a': { color: 'blue' } }
+  })
+})
+
+test('prioritizes important declarations inside each at-rule', () => {
+  let root = parse(
+    '@media all { a { color: red !important } a { color: blue } } ' +
+      '@media all { a { color: green !important } a { color: yellow } }'
+  )
+  deepEqual(postcssJS.objectify(root, { stringifyImportant: true }), {
+    '@media all': [
+      { a: { color: 'red !important' } },
+      { a: { color: 'green !important' } }
+    ]
+  })
+})
+
 test('merges nested at-rules in merged rules', () => {
   let root = parse(
     'a { @media print { color: red; b { c: d } } } ' +
