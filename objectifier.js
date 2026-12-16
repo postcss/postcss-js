@@ -23,8 +23,8 @@ const UNITLESS = {
   strokeWidth: true
 }
 
-function atRule(node) {
-  return node.nodes === undefined ? true : process(node)
+function atRule(node, options) {
+  return node.nodes === undefined ? true : process(node, options)
 }
 
 // From https://github.com/hyperz111/fast-camelcase-css
@@ -85,15 +85,16 @@ function process(node, options = {}) {
     if (child.type === 'atrule') {
       name = '@' + child.name
       if (child.params) name += ' ' + child.params
+      let body = atRule(child, options)
       if (result[name] === undefined) {
-        result[name] = atRule(child)
+        result[name] = body
       } else if (Array.isArray(result[name])) {
-        result[name].push(atRule(child))
+        result[name].push(body)
       } else {
-        result[name] = [result[name], atRule(child)]
+        result[name] = [result[name], body]
       }
     } else if (child.type === 'rule') {
-      let body = process(child)
+      let body = process(child, options)
       if (result[child.selector]) {
         merge(result[child.selector], body, options)
       } else {
