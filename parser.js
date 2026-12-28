@@ -25,7 +25,6 @@ const UNITLESS = {
   'stroke-dashoffset': true,
   'stroke-opacity': true,
   'stroke-width': true,
-  // Pixels are never valid in these properties
   '-webkit-line-clamp': true,
   'animation-iteration-count': true,
   'aspect-ratio': true,
