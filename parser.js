@@ -24,7 +24,28 @@ const UNITLESS = {
   'fill-opacity': true,
   'stroke-dashoffset': true,
   'stroke-opacity': true,
-  'stroke-width': true
+  'stroke-width': true,
+  // Pixels are never valid in these properties
+  '-webkit-line-clamp': true,
+  'animation-iteration-count': true,
+  'aspect-ratio': true,
+  'border-image-slice': true,
+  'flood-opacity': true,
+  'font-size-adjust': true,
+  'grid-area': true,
+  'grid-column': true,
+  'grid-column-end': true,
+  'grid-column-start': true,
+  'grid-row': true,
+  'grid-row-end': true,
+  'grid-row-start': true,
+  'initial-letter': true,
+  'mask-border-slice': true,
+  'math-depth': true,
+  'scale': true,
+  'shape-image-threshold': true,
+  'stop-opacity': true,
+  'stroke-miterlimit': true
 }
 
 let { fromCharCode } = String

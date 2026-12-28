@@ -84,6 +84,28 @@ test('adds pixels', () => {
   equal(root.toString(), 'a: 2px')
 })
 
+test('does not add pixels to properties without units', () => {
+  let root = postcssJS.parse({
+    animationIterationCount: 2,
+    aspectRatio: 1.5,
+    gridArea: 1,
+    gridColumn: 2,
+    gridRowEnd: 3,
+    scale: 2,
+    WebkitLineClamp: 3
+  })
+  equal(
+    root.toString(),
+    'animation-iteration-count: 2;\n' +
+      'aspect-ratio: 1.5;\n' +
+      'grid-area: 1;\n' +
+      'grid-column: 2;\n' +
+      'grid-row-end: 3;\n' +
+      'scale: 2;\n' +
+      '-webkit-line-clamp: 3'
+  )
+})
+
 test('miss pixels fot zero', () => {
   let root = postcssJS.parse({ top: 0 })
   equal(root.toString(), 'top: 0')
