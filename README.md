@@ -82,6 +82,16 @@ postcssJs.objectify(root) //=> {
 
 ## API
 
+Both `sync` and `async` accept an array of plugins or separate arguments
+such as `sync(nested, autoprefixer)`. Without plugins, they still convert
+numeric lengths to pixels.
+
+```js
+const postcssJs = require('postcss-js')
+const normalize = postcssJs.sync()
+normalize({ marginLeft: 4 }) //=> { marginLeft: '4px' }
+```
+
 ### `sync(plugins): function`
 
 Create PostCSS processor with simple API, but with only sync PostCSS plugins
