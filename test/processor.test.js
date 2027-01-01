@@ -60,3 +60,19 @@ test('show warnings', () => {
     deepEqual(warnings, ['test-warner: Test'])
   })
 })
+
+test('accepts an omitted plugin list', async () => {
+  let style = { color: 'red' }
+  deepEqual(postcssJS.sync()(style), style)
+  deepEqual(await postcssJS.async()(style), style)
+  deepEqual(postcssJS.sync(undefined)(style), style)
+  deepEqual(await postcssJS.async(undefined)(style), style)
+})
+
+test('runs all plugins passed as separate arguments', async () => {
+  let style = { color: 'red' }
+  let expected = { color: ['red', 'red'] }
+  deepEqual(postcssJS.sync(doubler, warner)(style), expected)
+  deepEqual(await postcssJS.async(doubler, warner)(style), expected)
+  deepEqual(warnings, ['test-warner: Test', 'test-warner: Test'])
+})
